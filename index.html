@@ -184,11 +184,12 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
               <th style="padding:6px 4px;text-align:center;font-weight:600;white-space:nowrap">荒尾</th>
               <th style="padding:6px 4px;text-align:center;font-weight:600;white-space:nowrap">加木屋</th>
               <th style="padding:6px 4px;text-align:center;font-weight:600;white-space:nowrap">宝神</th>
+              <th style="padding:6px 4px;text-align:center;font-weight:600;white-space:nowrap">SR</th>
               <th style="padding:6px 6px;text-align:center;font-weight:600;white-space:nowrap;background:rgba(0,0,0,.15)">合計</th>
             </tr>
           </thead>
           <tbody id="shipment-tbody">
-            <tr><td colspan="11" style="padding:16px;text-align:center;color:var(--text2)">「当日分を取得」を押してください</td></tr>
+            <tr><td colspan="12" style="padding:16px;text-align:center;color:var(--text2)">「当日分を取得」を押してください</td></tr>
           </tbody>
         </table>
       </div>
@@ -241,7 +242,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
 </div>
 
 <script>
-// ══ ロス対象品目（回単位除く6品） ══
+// ══ ロス対象品目（回単位除く12品） ══
 const LOSS_ITEMS = [
   {id:1,  name:"食パン（合計）",        unit:"斤",  cost:610},
   {id:5,  name:"生ドーナツプレーン",     unit:"個",  cost:105},
@@ -252,6 +253,9 @@ const LOSS_ITEMS = [
   {id:30, name:"サンドBLT",             unit:"個",  cost:377},
   {id:31, name:"サンドポテサラ",         unit:"個",  cost:312},
   {id:32, name:"サンド照りチキ",         unit:"個",  cost:377},
+  {id:33, name:"サンドあんバター",       unit:"個",  cost:305},
+  {id:34, name:"サンドスピナッチ",       unit:"個",  cost:376},
+  {id:35, name:"カレー",               unit:"個",  cost:4480},
 ];
 
 // ══ 商品マスタ（製造対象） ══
@@ -268,6 +272,9 @@ const ITEMS = [
   {id:30, name:"サンドBLT",             unit:"個",  cost:377},
   {id:31, name:"サンドポテサラ",         unit:"個",  cost:312},
   {id:32, name:"サンド照りチキ",         unit:"個",  cost:377},
+  {id:33, name:"サンドあんバター",       unit:"個",  cost:305},
+  {id:34, name:"サンドスピナッチ",       unit:"個",  cost:376},
+  {id:35, name:"カレー",               unit:"個",  cost:4480},
 ];
 
 // 食パン出荷数（発注履歴から取得対象）
@@ -388,8 +395,8 @@ function calcSummary(){
 }
 
 // ══ 食パン出荷数取得（店舗×商品の表形式） ══
-const SHIPMENT_STORES = ["太田川店","山王店","中島店","小牧店","長久手店","庄内緑地公園店","常滑店","東海荒尾店","東海加木屋店","宝神店"];
-const SHIPMENT_STORE_LABELS = ["太田川","山王","中島","小牧","長久手","庄内","常滑","荒尾","加木屋","宝神"];
+const SHIPMENT_STORES = ["太田川店","山王店","中島店","小牧店","長久手店","庄内緑地公園店","常滑店","東海荒尾店","東海加木屋店","宝神店","名駅サンロード店"];
+const SHIPMENT_STORE_LABELS = ["太田川","山王","中島","小牧","長久手","庄内","常滑","荒尾","加木屋","宝神","SR"];
 const SHIPMENT_ITEMS_DEF = [
   {id:1, name:"食パン7枚切",       unit:"斤"},
   {id:2, name:"食パン10枚切",      unit:"斤"},
@@ -404,7 +411,7 @@ async function fetchShipment(){
   if(!url){alert("GAS URLを設定してください");return;}
   const date=document.getElementById("f-date").value;
   const tbody=document.getElementById("shipment-tbody");
-  tbody.innerHTML='<tr><td colspan="11" style="padding:16px;text-align:center;color:var(--text2)">取得中…</td></tr>';
+  tbody.innerHTML='<tr><td colspan="12" style="padding:16px;text-align:center;color:var(--text2)">取得中…</td></tr>';
   try{
     const res=await fetch(`${url}?action=list`);
     const json=await res.json();
@@ -473,7 +480,7 @@ async function fetchShipment(){
     document.getElementById("shipment-date-label").textContent=`📅 ${fmtDate(date)} の出荷数`;
   }catch(e){
     document.getElementById("shipment-date-label").textContent="";
-    tbody.innerHTML=`<tr><td colspan="11" style="padding:12px;color:var(--accent);font-size:12px">エラー: ${e.message}</td></tr>`;
+    tbody.innerHTML=`<tr><td colspan="12" style="padding:12px;color:var(--accent);font-size:12px">エラー: ${e.message}</td></tr>`;
   }
 }
 
